@@ -386,4 +386,9 @@
 .v-navigation-drawer {
   backdrop-filter: blur(10px);
 }
+
+/* Hide closed off-canvas drawer from mobile pinch-zoom panning */
+.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
+  visibility: hidden !important;
+}
 </style>

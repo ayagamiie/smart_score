@@ -438,6 +438,11 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Hide closed off-canvas drawer from mobile pinch-zoom panning */
+.mobile-drawer.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
+  visibility: hidden !important;
+}
+
 /* Responsive drawer styling */
 @media (max-width: 599px) {
   .mobile-drawer {

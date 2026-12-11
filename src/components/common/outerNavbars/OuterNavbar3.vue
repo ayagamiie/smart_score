@@ -185,6 +185,11 @@
     z-index: 1100 !important;
   }
 
+  /* Hide closed off-canvas drawer from mobile pinch-zoom panning */
+  .nav__drawer.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
+    visibility: hidden !important;
+  }
+
   .nav {
     transition: background-color 0.2s ease, border-color 0.2s ease;
     border-bottom: 1px solid transparent !important;
