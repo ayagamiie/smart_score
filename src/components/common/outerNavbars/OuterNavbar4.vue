@@ -439,7 +439,7 @@
 }
 
 /* Hide closed off-canvas drawer from mobile pinch-zoom panning */
-.mobile-drawer.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
+.mobile-drawer:not(.v-navigation-drawer--active) {
   visibility: hidden !important;
 }
 
