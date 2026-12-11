@@ -14,6 +14,11 @@ svg {
   overflow-x: auto;
 }
 
+/* Prevent closed off-canvas drawers from being revealed by mobile pan/pinch */
+.v-navigation-drawer--temporary:not(.v-navigation-drawer--active) {
+  visibility: hidden !important;
+}
+
 .min-height-screen {
   min-height: 100vh;
 }

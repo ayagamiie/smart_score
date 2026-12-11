@@ -131,6 +131,7 @@
       class="nav__drawer"
       location="end"
       temporary
+      touchless
       width="288"
     >
       <div class="d-flex align-center justify-space-between pa-4">
