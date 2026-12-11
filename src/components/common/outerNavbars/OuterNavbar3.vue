@@ -25,8 +25,20 @@
     isScrolled.value = window.scrollY > 8
   }
 
+  function lockBodyScroll (locked: boolean) {
+    if (typeof document === 'undefined') return
+    document.body.style.overflow = locked ? 'hidden' : ''
+  }
+
   watch(mdAndUp, matches => {
-    if (matches) drawer.value = false
+    if (matches) {
+      drawer.value = false
+      lockBodyScroll(false)
+    }
+  })
+
+  watch(drawer, open => {
+    lockBodyScroll(open && !mdAndUp.value)
   })
 
   onMounted(() => {
@@ -36,6 +48,7 @@
 
   onUnmounted(() => {
     window.removeEventListener('scroll', onScroll)
+    lockBodyScroll(false)
   })
 
   function run (action: NavigationItem['action'] | CTAButton['action'], target: string) {
@@ -132,7 +145,8 @@
       location="end"
       temporary
       touchless
-      width="288"
+      :scrim="true"
+      :width="mdAndUp ? 288 : '100%'"
     >
       <div class="d-flex align-center justify-space-between pa-4">
         <span class="nav__title">{{ navbarConfig.title }}</span>
@@ -182,7 +196,9 @@
 <style scoped>
   .nav__drawer {
     top: 0 !important;
-    height: 100% !important;
+    height: 100dvh !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
     z-index: 1100 !important;
   }
 
