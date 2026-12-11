@@ -222,7 +222,7 @@
           />
         </template>
 
-        <span class="text-h6 font-weight-bold ms-2">{{ navbarConfig?.title }}</span>
+        <span class="text-h6 font-weight-bold ms-2 d-none d-sm-inline">{{ navbarConfig?.title }}</span>
       </div>
     </template>
 
@@ -244,7 +244,9 @@
       </v-btn>
 
       <!-- User Slug Name Component -->
-      <SlugName />
+      <div class="navbar-user">
+        <SlugName />
+      </div>
     </template>
   </v-toolbar>
 </template>
@@ -260,12 +262,20 @@
   z-index: 1001 !important; /* Above sidebar but below overlays */
 }
 
+.navbar-user {
+  min-width: 0;
+}
+
 /* Responsive behavior for small screens */
 @media (max-width: 959px) {
   .navbar-toolbar {
     left: 0 !important;
     width: 100% !important;
     z-index: 1010 !important; /* Higher z-index on mobile for mobile drawer */
+  }
+
+  .navbar-user {
+    max-width: 160px;
   }
 }
 

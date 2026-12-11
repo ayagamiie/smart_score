@@ -10,6 +10,10 @@ svg {
   max-width: 100%;
 }
 
+.v-data-table {
+  overflow-x: auto;
+}
+
 .min-height-screen {
   min-height: 100vh;
 }

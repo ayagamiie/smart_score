@@ -454,7 +454,7 @@ onUnmounted(() => {
           class="align-center justify-center"
           persistent
         >
-          <v-card class="pa-6 text-center" min-width="300">
+          <v-card class="pa-6 text-center processing-card">
             <v-progress-circular
               :model-value="answerProcessor.progress.value"
               size="80"
@@ -533,3 +533,9 @@ onUnmounted(() => {
     </template>
   </OuterLayoutWrapper>
 </template>
+
+<style scoped>
+.gap-3 { gap: 12px; }
+.processing-card { width: min(300px, calc(100vw - 32px)); }
+</style>
+

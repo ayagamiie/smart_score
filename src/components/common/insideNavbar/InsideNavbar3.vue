@@ -33,7 +33,7 @@
   const navbarPositioning = computed(() => {
     const sidebarWidth = 280 // Match the sidebar width
 
-    if (lgAndUp.value) {
+    if (mdAndUp.value) {
       // Desktop: Position navbar in the content area (after sidebar)
       const availableWidth = `calc(100vw - ${sidebarWidth}px)`
       const margin = isScrolled.value ? 10 : 20
@@ -74,7 +74,7 @@
     isScrolled.value = currentScrollY > 20
 
     // Auto-close drawer when scrolling down on mobile and tablets
-    if (!lgAndUp.value && drawer.value) {
+    if (!mdAndUp.value && drawer.value) {
       if (currentScrollY > lastScrollY.value && currentScrollY > 100) {
         drawer.value = false
       }
@@ -91,8 +91,8 @@
   })
 
   // Close drawer when switching from mobile to desktop
-  watch(lgAndUp, (newLgAndUp, oldLgAndUp) => {
-    if (!oldLgAndUp && newLgAndUp && drawer.value) {
+  watch(mdAndUp, (newMdAndUp, oldMdAndUp) => {
+    if (!oldMdAndUp && newMdAndUp && drawer.value) {
       drawer.value = false
     }
   })
@@ -203,7 +203,7 @@
 
       <!-- Desktop Actions -->
       <template #append>
-        <div class="d-flex align-center" v-if="lgAndUp">
+        <div class="d-flex align-center" v-if="mdAndUp">
           <!-- Theme Toggle Menu -->
           <v-menu location="bottom">
             <template #activator="{ props: menuProps }">
@@ -243,7 +243,7 @@
 
         <!-- Mobile Menu Button -->
         <v-btn
-          v-if="!lgAndUp"
+          v-if="!mdAndUp"
           icon="mdi-menu"
           variant="text"
           :size="xs ? 'default' : 'large'"
@@ -255,7 +255,7 @@
     <!-- Mobile Navigation Drawer -->
     <v-navigation-drawer
       v-model="drawer"
-      :temporary="!lgAndUp"
+      :temporary="!mdAndUp"
       :permanent="false"
       location="start"
       :width="280"

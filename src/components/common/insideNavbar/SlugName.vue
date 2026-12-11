@@ -56,6 +56,7 @@ async function handleLogout() {
       </template>      <!-- Dropdown Menu -->
       <v-card
         min-width="280"
+        max-width="min(320px, calc(100vw - 32px))"
         class="user-dropdown-card"
         elevation="8"
         rounded="lg"
@@ -132,6 +133,12 @@ async function handleLogout() {
 .user-avatar-container:hover .v-avatar {
   transform: scale(1.05);
   box-shadow: 0 4px 12px rgba(var(--v-theme-primary), 0.3);
+}
+
+@media (max-width: 600px) {
+  .user-dropdown-card {
+    min-width: min(280px, calc(100vw - 32px)) !important;
+  }
 }
 
 .avatar-with-border {
