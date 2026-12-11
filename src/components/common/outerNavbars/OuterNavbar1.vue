@@ -128,39 +128,43 @@
     v-if="mobile && config?.showNavbar && navbarConfig"
     v-model="mobileDrawer"
     temporary
-    location="start"
+    touchless
+    location="end"
     :color="navbarConfig.color"
     width="280"
     :elevation="navbarConfig.elevation"
   >
     <!-- Drawer Header with Logo/Title -->
-    <div class="pa-4 d-flex align-center">
-      <template v-if="navbarConfig?.logo?.src">
-        <v-img
-          :src="navbarConfig.logo.src"
-          :alt="navbarConfig.logo.alt"
-          :width="navbarConfig.logo.width"
-          :height="navbarConfig.logo.height"
-          class="me-2"
-          contain
-        >
-          <template #error>
-            <v-icon
-              class="me-2"
-              :icon="navbarConfig.icon"
-              size="large"
-            />
-          </template>
-        </v-img>
-      </template>
-      <template v-else>
-        <v-icon
-          class="me-2"
-          :icon="navbarConfig?.icon"
-          size="large"
-        />
-      </template>
-      <span class="text-h6 font-weight-bold">{{ navbarConfig?.title }}</span>
+    <div class="pa-4 d-flex align-center justify-space-between">
+      <div class="d-flex align-center">
+        <template v-if="navbarConfig?.logo?.src">
+          <v-img
+            :src="navbarConfig.logo.src"
+            :alt="navbarConfig.logo.alt"
+            :width="navbarConfig.logo.width"
+            :height="navbarConfig.logo.height"
+            class="me-2"
+            contain
+          >
+            <template #error>
+              <v-icon
+                class="me-2"
+                :icon="navbarConfig.icon"
+                size="large"
+              />
+            </template>
+          </v-img>
+        </template>
+        <template v-else>
+          <v-icon
+            class="me-2"
+            :icon="navbarConfig?.icon"
+            size="large"
+          />
+        </template>
+        <span class="text-h6 font-weight-bold">{{ navbarConfig?.title }}</span>
+      </div>
+      <v-btn icon="mdi-close" variant="text" size="small" aria-label="Close menu" @click="mobileDrawer = false" />
     </div>
 
     <v-divider />

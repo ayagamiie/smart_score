@@ -259,6 +259,7 @@
       v-model="mobileDrawer"
       location="end"
       temporary
+      touchless
       :width="mobile ? 300 : 320"
       class="d-md-none mobile-drawer"
       :elevation="8"
@@ -270,7 +271,8 @@
         rounded="xl"
         :color="navbarConfig.color"
       >
-        <div class="d-flex align-center">
+        <div class="d-flex align-center justify-space-between">
+          <div class="d-flex align-center">
           <!-- Logo Image with Icon Fallback -->
           <template v-if="navbarConfig.logo?.src">
             <v-img
@@ -322,6 +324,8 @@
               Academic Platform
             </p>
           </div>
+          </div>
+          <v-btn icon="mdi-close" variant="text" size="small" aria-label="Close menu" @click="mobileDrawer = false" />
         </div>
       </v-card>
 

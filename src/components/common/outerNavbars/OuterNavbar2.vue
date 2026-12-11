@@ -265,13 +265,13 @@
       v-model="drawer"
       location="end"
       temporary
+      touchless
       width="300"
       class="d-md-none"
     >
       <!-- Drawer Header -->
-      <v-list-item class="pa-4 border-b">
-        <template #prepend>
-          <!-- Logo Image with Icon Fallback -->
+      <div class="pa-4 border-b d-flex align-center justify-space-between">
+        <div class="d-flex align-center">
           <template v-if="navbarConfig.logo?.src">
             <v-img
               :src="navbarConfig.logo.src"
@@ -282,7 +282,6 @@
               contain
             >
               <template #error>
-                <!-- Fallback to avatar with icon if image fails to load -->
                 <v-avatar
                   :color="navbarConfig.color === 'transparent' ? 'primary' : 'primary-darken-1'"
                   size="48"
@@ -297,10 +296,10 @@
             </v-img>
           </template>
           <template v-else>
-            <!-- Default avatar with icon when no logo is configured -->
             <v-avatar
               :color="navbarConfig.color === 'transparent' ? 'primary' : 'primary-darken-1'"
               size="48"
+              class="me-3"
             >
               <v-icon
                 :icon="navbarConfig.icon"
@@ -309,15 +308,13 @@
               />
             </v-avatar>
           </template>
-        </template>
-
-        <v-list-item-title class="text-h6 font-weight-bold text-primary">
-          {{ navbarConfig.title }}
-        </v-list-item-title>
-        <v-list-item-subtitle class="text-caption">
-          Modern Design
-        </v-list-item-subtitle>
-      </v-list-item>
+          <div>
+            <div class="text-h6 font-weight-bold text-primary">{{ navbarConfig.title }}</div>
+            <div class="text-caption">Modern Design</div>
+          </div>
+        </div>
+        <v-btn icon="mdi-close" variant="text" size="small" aria-label="Close menu" @click="drawer = false" />
+      </div>
 
       <v-divider />
 
