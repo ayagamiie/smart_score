@@ -1,0 +1,47 @@
+{
+  "versions": [
+    {
+      "version": "v0.0.4",
+      "date": "2026-04-30",
+      "title": "Layout + Storage: Footer Rules & Env URLs",
+      "changes": [
+        "Disabled the inner layout footer on /teachertab/* routes to prevent layout overlap and keep those screens focused",
+        "Moved Supabase Storage public base URL to .env (VITE_SUPABASE_STORAGE_PUBLIC_URL) and removed hardcoded storage URLs from announcement uploads and answer key image links"
+      ]
+    },
+    {
+      "version": "v0.0.3",
+      "date": "2026-04-22",
+      "title": "Student UI: Mobile UX + Answer Sheet Guidance",
+      "changes": [
+        "Added a pre-upload reminders dialog with photo/format tips and sample images",
+        "Added fullscreen sample viewer (Recommended / Not recommended), including carousel/slider for examples",
+        "Improved AI answer extraction reliability for handwritten sheets (better JSON handling, MIME detection, OCR fallback)",
+        "Fixed Student view mobile scroll/layout issues and ensured the footer no longer covers page content",
+        "Made the footer compact on mobile by reducing spacing and collapsing the team section"
+      ]
+    },
+    {
+      "version": "v0.0.2",
+      "date": "2026-02-10",
+      "title": "Core Functionality Updates",
+      "changes": [
+        "Added admin chat dialog functionality",
+        "Implemented real-time notifications",
+        "Enhanced item filtering and search capabilities",
+        "Fixed authentication flow issues"
+      ]
+    },
+    {
+      "version": "v0.0.1",
+      "date": "2026-02-01",
+      "title": "Initial Release",
+      "changes": [
+        "Basic lost and found system functionality",
+        "User authentication and role management",
+        "Item posting and browsing features",
+        "Admin dashboard implementation"
+      ]
+    }
+  ]
+}

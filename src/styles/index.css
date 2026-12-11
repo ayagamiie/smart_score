@@ -1,0 +1,183 @@
+
+.min-height-screen {
+  min-height: 100vh;
+}
+
+/* Other styles */
+.gap-4 {
+  gap: 1rem;
+}
+
+.landing-view {
+  min-height: 100vh;
+}
+
+/* Toast notifications */
+.Vue-Toastification__toast {
+  font-family: var(--app-font-body, 'Public Sans Variable', sans-serif);
+  border-radius: 12px;
+  background: var(--app-color-surface);
+  color: var(--app-color-text);
+  border: 1px solid var(--app-color-border);
+}
+
+.Vue-Toastification__toast .Vue-Toastification__icon {
+  color: var(--app-color-primary-text);
+}
+
+.Vue-Toastification__toast--error .Vue-Toastification__icon {
+  color: var(--app-color-error, #ff6b6b);
+}
+
+.Vue-Toastification__toast--info .Vue-Toastification__icon {
+  color: var(--app-color-info, #8ecae6);
+}
+
+.Vue-Toastification__toast--warning .Vue-Toastification__icon {
+  color: var(--app-color-warning, #ffb74d);
+}
+
+.Vue-Toastification__toast--success {
+  border-color: var(--app-color-success);
+}
+
+.Vue-Toastification__toast--error {
+  border-color: var(--app-color-error, #ff6b6b);
+}
+
+.Vue-Toastification__toast--info {
+  border-color: var(--app-color-info, #8ecae6);
+}
+
+.Vue-Toastification__toast--warning {
+  border-color: var(--app-color-warning, #ffb74d);
+}
+
+.Vue-Toastification__progress-bar {
+  background: var(--app-color-primary-text);
+}
+
+.Vue-Toastification__close-button {
+  color: var(--app-color-text);
+}
+
+/* Keep content legible on themed accent surfaces. on-* flips per theme. */
+.bg-primary .text-white,
+.bg-primary-darken-1 .text-white,
+.bg-primary-darken-2 .text-white,
+.bg-primary-lighten-1 .text-white,
+.bg-primary-lighten-2 .text-white,
+.bg-accent .text-white,
+.bg-gold .text-white,
+.bg-purple .text-white,
+.v-avatar.bg-primary .v-icon,
+.v-avatar.bg-primary-darken-1 .v-icon,
+.v-avatar.bg-primary-darken-2 .v-icon,
+.v-avatar.bg-primary-lighten-1 .v-icon,
+.v-avatar.bg-primary-lighten-2 .v-icon,
+.v-avatar.bg-accent .v-icon,
+.v-avatar.bg-gold .v-icon,
+.v-avatar.bg-purple .v-icon {
+  color: rgb(var(--v-theme-on-primary)) !important;
+}
+
+.bg-success .text-white,
+.bg-green .text-white,
+.bg-light-green .text-white,
+.v-avatar.bg-success .v-icon,
+.v-avatar.bg-green .v-icon,
+.v-avatar.bg-light-green .v-icon {
+  color: rgb(var(--v-theme-on-success)) !important;
+}
+
+.bg-error .text-white,
+.bg-red .text-white,
+.bg-deep-orange .text-white,
+.v-avatar.bg-error .v-icon,
+.v-avatar.bg-red .v-icon,
+.v-avatar.bg-deep-orange .v-icon {
+  color: rgb(var(--v-theme-on-error)) !important;
+}
+
+.bg-warning .text-white,
+.bg-orange .text-white,
+.v-avatar.bg-warning .v-icon,
+.v-avatar.bg-orange .v-icon {
+  color: rgb(var(--v-theme-on-warning)) !important;
+}
+
+.bg-info .text-white,
+.bg-blue .text-white,
+.bg-indigo .text-white,
+.bg-teal .text-white,
+.v-avatar.bg-info .v-icon,
+.v-avatar.bg-blue .v-icon,
+.v-avatar.bg-indigo .v-icon,
+.v-avatar.bg-teal .v-icon {
+  color: rgb(var(--v-theme-on-info)) !important;
+}
+
+.bg-grey .text-white,
+.v-avatar.bg-grey .v-icon {
+  color: rgb(var(--v-theme-on-grey)) !important;
+}
+
+.v-snackbar.bg-error {
+  color: rgb(var(--v-theme-on-error));
+}
+
+.v-snackbar.bg-error .v-btn {
+  color: rgb(var(--v-theme-on-error)) !important;
+}
+
+/* In light mode, primary text uses the darker ballpoint blue for contrast. */
+:root[data-app-theme='light'] .text-primary,
+:root[data-app-theme='light'] .text-accent {
+  color: var(--app-color-primary-text) !important;
+}
+
+/* Surfaces, focus, and native controls */
+::selection {
+  background: var(--app-color-primary);
+  color: var(--app-color-on-primary);
+}
+
+:focus-visible {
+  outline: 2px solid rgba(var(--app-color-primary-text-rgb), 0.7);
+  outline-offset: 2px;
+}
+
+.v-card:not(.v-card--flat) {
+  border: 1px solid rgba(var(--app-color-border-rgb), 0.22);
+}
+
+.v-field--variant-filled,
+.v-field--variant-solo-filled,
+.v-field--variant-solo-inverted {
+  background-color: rgb(var(--v-theme-surface-variant));
+}
+
+.v-input--error .v-field--variant-filled {
+  background-color: rgba(var(--app-color-error-rgb), 0.12);
+}
+
+* {
+  scrollbar-color: rgba(var(--app-color-border-rgb), 0.8) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--app-color-border-rgb), 0.8);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}

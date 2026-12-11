@@ -1,0 +1,134 @@
+{
+  "title": "CSU-SmartScore",
+  "description": "CSU-SmartScore reads handwritten quiz answers from a photo and marks them against the teacher’s answer key. Teachers can override any answer and decide when results are released.",
+  "subtitle": "Students photograph their answer sheet. Teachers review every score before it is released.",
+  "backgroundImage": {
+    "src": "/images/markup.png",
+    "alt": "AI-powered scoring system background with academic elements",
+    "overlay": {
+      "enabled": true,
+      "color": "rgba(63, 81, 181, 0.15)",
+      "opacity": 0.8
+    }
+  },
+  "features": [
+    {
+      "title": "Reads handwriting",
+      "description": "Photograph or upload an answer sheet and SmartScore extracts each numbered answer.",
+      "icon": "mdi-text-recognition"
+    },
+    {
+      "title": "Marks against your key",
+      "description": "Answers are compared with the answer key the teacher created.",
+      "icon": "mdi-clipboard-check-outline"
+    },
+    {
+      "title": "Teacher has the final say",
+      "description": "Review each submission and override any answer before releasing results.",
+      "icon": "mdi-account-check-outline"
+    },
+    {
+      "title": "Results on your schedule",
+      "description": "Scores, correct answers and explanations stay hidden until the teacher releases them.",
+      "icon": "mdi-lock-clock"
+    }
+  ],
+  "author": "Jean and Cathy",
+  "lastUpdated": "2026-03-19",
+  "theme": {
+    "primaryColor": "#2446c8",
+    "secondaryColor": "#14214f"
+  },
+  "ui": {
+    "showNavbar": true,
+    "showFooter": true,
+    "_comment": "Select the navbar component to use: 1, 2, 3, or 4",
+    "navbarComponent": "3",
+    "_footerComment": "Select the footer component to use: 1 or 2",
+    "footerComponent": "1",
+    "navbar": {
+      "title": "CSU-SmartScore",
+      "icon": "mdi-clipboard-check-multiple",
+      "logo": {
+        "src": "/assets/logo.svg",
+        "alt": "CSU-SmartScore Logo",
+        "width": 32,
+        "height": 32
+      },
+      "color": "primary",
+      "elevation": 2,
+      "density": "comfortable",
+      "navigationItems": [
+        {
+          "_comment": "dont change this",
+          "label": "How it works",
+          "action": "scroll",
+          "target": "features"
+        },
+        {
+          "_comment": "dont change this",
+          "label": "Who it’s for",
+          "action": "scroll",
+          "target": "about"
+        }
+      ],
+      "ctaButton": {
+        "label": "Sign in",
+        "variant": "elevated",
+        "color": "primary",
+        "action": "navigate",
+        "_comment": "dont change this /auth cause it is linked to the auth page",
+        "target": "/auth"
+      }
+    },
+    "footer": {
+      "companyName": "CSU-SmartScore System",
+      "tagline": "Handwritten quiz grading for Caraga State University",
+      "icon": "mdi-clipboard-check-outline",
+      "color": "grey-darken-3",
+      "copyright": "CSU-SmartScore Development Team",
+      "socialLinks": [],
+      "technologies": [],
+      "thesisTeam": {
+        "enabled": true,
+        "title": "Development Team",
+        "subtitle": "Meet the architects behind CSU-SmartScore system",
+        "members": [
+          {
+            "name": "Jean Faith Marie Patula",
+            "role": "Backend Development",
+            "avatar": "/images/team/ai-architect.jpg"
+          },
+          {
+            "name": "Catherine Tolo Bantilan",
+            "role": "Frontend Development",
+            "avatar": "/images/team/frontend-dev.jpg"
+          }
+        ]
+      }
+    },
+    "theme_note": "Colors live in src/styles/tokens.ts; the values above only keep older bootstrapping code working."
+  },
+  "authPage": {
+    "title": "Welcome to CSU-SmartScore",
+    "subtitle": "Access your intelligent quiz scoring system with secure authentication",
+    "layout": {
+      "quotePosition": "right"
+    },
+    "quote": {
+      "text": "The future of education lies in the intelligent automation of assessment.",
+      "author": "Educational Technology Pioneer",
+      "source": "AI in Education Research",
+      "motivationalText": "Transform your grading process with AI. Every student deserves instant, accurate feedback."
+    },
+    "backgroundImage": {
+      "src": "/images/auth-background.jpg",
+      "alt": "Modern classroom with AI technology integration",
+      "overlay": {
+        "enabled": true,
+        "color": "rgba(63, 81, 181, 0.1)",
+        "opacity": 0.9
+      }
+    }
+  }
+}
