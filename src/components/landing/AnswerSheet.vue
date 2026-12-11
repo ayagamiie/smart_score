@@ -260,11 +260,13 @@
   @media (max-width: 480px) {
     .sheet {
       --line-h: 46px;
+      width: 100%;
     }
     .sheet__paper {
-      padding: 14px 20px 76px 54px;
+      padding: 14px 16px 72px 48px;
+      transform: none;
       background-image:
-        linear-gradient(to right, transparent 39px, rgba(211, 38, 59, 0.55) 39px, rgba(211, 38, 59, 0.55) 41px, transparent 41px),
+        linear-gradient(to right, transparent 35px, rgba(211, 38, 59, 0.55) 35px, rgba(211, 38, 59, 0.55) 37px, transparent 37px),
         repeating-linear-gradient(
           to bottom,
           transparent 0,
@@ -272,11 +274,22 @@
           var(--rule) calc(var(--line-h) - 2px),
           var(--rule) var(--line-h)
         );
-      background-position: 0 0, 0 66px;
+      background-position: 0 0, 0 62px;
     }
-    .sheet__head { height: var(--line-h); }
-    .sheet__line { font-size: 1.75rem; }
-    .sheet__score { width: 104px; height: 74px; right: 10px; bottom: 8px; }
-    .sheet__note { max-width: 62%; font-size: 1.2rem; }
+    .sheet__head {
+      height: auto;
+      min-height: var(--line-h);
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: flex-start;
+      padding-top: 8px;
+    }
+    .sheet__name { font-size: 1.25rem; }
+    .sheet__line { font-size: 1.5rem; gap: 8px; }
+    .sheet__num { width: 1.2rem; }
+    .sheet__tick { width: 28px; height: 24px; right: -2px; }
+    .sheet__score { width: 92px; height: 66px; right: 6px; bottom: 6px; }
+    .sheet__note { max-width: 60%; font-size: 1.05rem; }
+    .sheet__caption { gap: 6px; }
   }
 </style>

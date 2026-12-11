@@ -1,4 +1,15 @@
 
+html,
+body,
+#app {
+  overflow-x: clip;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
 .min-height-screen {
   min-height: 100vh;
 }
@@ -10,6 +21,7 @@
 
 .landing-view {
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 /* Toast notifications */

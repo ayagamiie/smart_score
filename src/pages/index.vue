@@ -265,6 +265,7 @@
     --lp-pad: clamp(64px, 9vw, 112px);
     background: rgb(var(--v-theme-background));
     color: rgb(var(--v-theme-on-background));
+    overflow-x: clip;
   }
 
   .lp-wrap {
@@ -492,7 +493,7 @@
     }
 
     .lp-hero__title {
-      max-width: 16ch;
+      max-width: 100%;
     }
 
     .lp-steps {
@@ -527,6 +528,44 @@
     .lp-photos {
       grid-template-columns: 1fr;
       max-width: 520px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lp-hero {
+      padding: 96px 0 56px;
+    }
+
+    .lp-hero__title {
+      font-size: clamp(2rem, 9vw, 3rem) !important;
+      line-height: 1.1;
+    }
+
+    .lp-lede {
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .lp-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .lp-actions :deep(.v-btn) {
+      width: 100%;
+    }
+
+    .lp-step__n {
+      font-size: 2.75rem;
+    }
+
+    .lp-photo figcaption {
+      font-size: 0.875rem;
+    }
+
+    .lp-close__row {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 </style>
