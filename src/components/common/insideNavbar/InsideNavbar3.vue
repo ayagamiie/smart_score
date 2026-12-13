@@ -62,7 +62,7 @@
         @click="drawer = true"
       />
 
-      <router-link class="inner-nav__brand" to="/">
+      <router-link v-if="!mdAndUp" class="inner-nav__brand" to="/">
         <img
           v-if="navbarConfig.logo?.src"
           alt=""
