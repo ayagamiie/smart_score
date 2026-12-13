@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { ref, computed, watch, defineAsyncComponent } from 'vue'
 import { useAnswerKeysStore, type AnswerKey } from '@/stores/answerKeysData'
 import { useImageProcessor } from '@/pages/teachertab/composables/processImage'
 import FullImageDialog from './FullImageDialog.vue'
-import VuePdfEmbed from 'vue-pdf-embed'
+
+const VuePdfEmbed = defineAsyncComponent(() => import('vue-pdf-embed'))
 
 interface AnswerKeyData {
   questions: Array<{

@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick } from 'vue'
 import { useAnswerKeysStore, type AnswerKey } from '@/stores/answerKeysData'
-import QRCode from 'qrcode'
-import jsPDF from 'jspdf'
 
 interface Props {
   modelValue: boolean
@@ -35,6 +33,7 @@ const generateQRCode = async () => {
 
   generating.value = true
   try {
+    const { default: QRCode } = await import('qrcode')
     const dataUrl = await QRCode.toDataURL(selectedAnswerKey.value.qr_link, {
       width: 400,
       margin: 2,
@@ -64,6 +63,7 @@ const downloadAsPDF = async () => {
   if (!qrCodeDataUrl.value || !selectedAnswerKey.value) return
 
   try {
+    const { default: jsPDF } = await import('jspdf')
     const pdf = new jsPDF()
     const pageWidth = pdf.internal.pageSize.width
     const qrCodeSize = 80

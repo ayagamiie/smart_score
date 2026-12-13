@@ -146,12 +146,20 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
-import { PDFDocument } from 'pdf-lib'
 import { transcribeImage } from '@/lib/vision'
-import * as pdfjsLib from 'pdfjs-dist'
 
-// Set up pdf.js worker using CDN for exact version match
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.296/build/pdf.worker.min.mjs'
+let pdfjsPromise: Promise<typeof import('pdfjs-dist')> | null = null
+
+const loadPdfJs = () => {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import('pdfjs-dist').then((pdfjsLib) => {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.296/build/pdf.worker.min.mjs'
+      return pdfjsLib
+    })
+  }
+
+  return pdfjsPromise
+}
 
 interface Props {
   imageSource: 'upload' | 'camera' | null
@@ -325,6 +333,7 @@ const convertPdfToImages = async (file: File): Promise<PdfPageData[]> => {
     const arrayBuffer = await file.arrayBuffer()
 
     // Load PDF using pdfjs-dist for proper rendering
+    const pdfjsLib = await loadPdfJs()
     const pdf = await pdfjsLib.getDocument(arrayBuffer).promise
     const numPages = pdf.numPages
 

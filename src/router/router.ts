@@ -2,18 +2,19 @@ import { setupLayouts } from "virtual:generated-layouts";
 import { createRouter, createWebHistory } from "vue-router";
 
 import Hero from "@/pages/index.vue";
-import Auth from "@/pages/Auth.vue";
-import Dashboard from "@/pages/HomeView.vue";
-import NotFound from "@/pages/NotFound.vue";
-import ForbiddenView from "@/pages/ForbiddenView.vue";
-import AdminUserRolesView from "@/pages/admin/AdminUserRolesView.vue";
-import UserManagementView from "@/pages/admin/UserManagementView.vue";
-import AnnouncementsView from "@/pages/admin/AnnouncementsView.vue";
-import SettingsView from "@/pages/account/SettingsView.vue";
-import MyResultsView from "@/pages/account/MyResultsView.vue";
-import TeacherAnswerKeyView from "@/pages/teachertab/TeacherAnswerKeyView.vue";
-import TeacherStudentsView from "@/pages/teachertab/TeacherStudentsView.vue";
-import StudentView from "@/pages/student/StudentView.vue";
+
+const Auth = () => import("@/pages/Auth.vue");
+const Dashboard = () => import("@/pages/HomeView.vue");
+const NotFound = () => import("@/pages/NotFound.vue");
+const ForbiddenView = () => import("@/pages/ForbiddenView.vue");
+const AdminUserRolesView = () => import("@/pages/admin/AdminUserRolesView.vue");
+const UserManagementView = () => import("@/pages/admin/UserManagementView.vue");
+const AnnouncementsView = () => import("@/pages/admin/AnnouncementsView.vue");
+const SettingsView = () => import("@/pages/account/SettingsView.vue");
+const MyResultsView = () => import("@/pages/account/MyResultsView.vue");
+const TeacherAnswerKeyView = () => import("@/pages/teachertab/TeacherAnswerKeyView.vue");
+const TeacherStudentsView = () => import("@/pages/teachertab/TeacherStudentsView.vue");
+const StudentView = () => import("@/pages/student/StudentView.vue");
 
 /**
  * Route definitions for the application

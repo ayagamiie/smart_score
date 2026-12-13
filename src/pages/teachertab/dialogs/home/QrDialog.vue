@@ -2,7 +2,6 @@
 import { computed, ref, watch, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import { useToast } from 'vue-toastification'
-import QRCode from 'qrcode'
 import { type AnswerKey } from '@/stores/answerKeysData'
 
 // Props
@@ -65,6 +64,7 @@ const generateQRCode = async (url: string) => {
 
   qrCodeLoading.value = true
   try {
+    const { default: QRCode } = await import('qrcode')
     const dataUrl = await QRCode.toDataURL(url, {
       width: 300,
       margin: 2,

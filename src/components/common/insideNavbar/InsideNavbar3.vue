@@ -4,7 +4,7 @@
   import { useRouter } from 'vue-router'
   import { useDisplay } from 'vuetify'
   import { useTheme } from '@/composables/useTheme'
-  import { useUserPermissions } from '@/router/guards'
+  import { useUserPermissions } from '@/composables/useUserPermissions'
   import SlugName from './SlugName.vue'
 
   interface Props {

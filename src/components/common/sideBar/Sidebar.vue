@@ -3,7 +3,7 @@ import { ref, computed, watch, onMounted } from 'vue'
 import { useDisplay } from 'vuetify'
 import { useRouter, useRoute } from 'vue-router'
 import { useAuthUserStore } from '@/stores/authUser'
-import { useUserPermissions } from '@/router/guards'
+import { useUserPermissions } from '@/composables/useUserPermissions'
 
 // Vuetify display composable for responsive design
 const { smAndDown } = useDisplay()
