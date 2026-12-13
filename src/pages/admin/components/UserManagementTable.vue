@@ -260,7 +260,7 @@ onMounted(async () => {
               </v-row>
             </v-card-text>
 
-            <v-card-actions class="pt-0 px-4 pb-4">
+            <v-card-actions class="user-card-actions pt-0 px-4 pb-4">
               <v-btn
                 variant="text"
                 size="small"
@@ -351,6 +351,15 @@ onMounted(async () => {
 
 .user-card:hover {
   transform: translateY(-2px);
+}
+
+.user-card-actions {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.user-card-actions :deep(.v-btn) {
+  margin-inline-start: 0;
 }
 
 .text-truncate {

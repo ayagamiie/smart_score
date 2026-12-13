@@ -2,7 +2,7 @@
 html,
 body,
 #app {
-  overflow-x: clip;
+  max-width: 100%;
 }
 
 img,
@@ -10,8 +10,21 @@ svg {
   max-width: 100%;
 }
 
+.v-main,
+.v-main__wrap {
+  min-width: 0;
+}
+
 .v-data-table {
   overflow-x: auto;
+}
+
+/* Keep temporary drawers out of the document flow without hiding page overflow. */
+.v-navigation-drawer--temporary {
+  position: fixed !important;
+  top: 0 !important;
+  height: 100% !important;
+  max-width: 100% !important;
 }
 
 /* Prevent closed off-canvas drawers from being revealed by mobile pan/pinch */
@@ -30,7 +43,6 @@ svg {
 
 .landing-view {
   min-height: 100vh;
-  overflow-x: clip;
 }
 
 /* Toast notifications */
@@ -201,4 +213,57 @@ svg {
 
 ::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* Shared responsive safety layer. These rules fix content that Vuetify's
+   component defaults keep on one line or inside fixed horizontal padding. */
+@media (max-width: 959.98px) {
+  .v-card-title,
+  .v-toolbar-title {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-content,
+  .v-card-text > *,
+  .v-card-text .d-flex > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .v-main .d-flex.justify-space-between:not(.flex-nowrap),
+  .v-overlay__content .d-flex.justify-space-between:not(.flex-nowrap) {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .v-main .v-container.pa-6 {
+    padding: 12px !important;
+  }
+
+  .v-dialog > .v-overlay__content {
+    width: calc(100% - 16px) !important;
+    max-width: calc(100% - 16px) !important;
+    margin: 8px !important;
+  }
+
+  .v-dialog .v-card-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    height: auto;
+  }
+
+  .v-chip__content {
+    white-space: normal;
+  }
+
+  .v-btn:not(.v-btn--icon) {
+    min-height: 44px;
+  }
+
+  .v-btn--icon.v-btn--size-small {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }

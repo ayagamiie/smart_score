@@ -2,7 +2,7 @@
   <div class="home-announcements mt-6">
     <!-- Header Section -->
     <div class="announcements-header mb-6">
-      <div class="d-flex align-center justify-space-between">
+      <div class="d-flex flex-wrap align-center justify-space-between ga-2">
         <div>
           <h2 class="text-h5 font-weight-bold mb-2">
             <v-icon icon="mdi-bullhorn" class="me-2" color="primary" />
@@ -15,6 +15,7 @@
 
         <v-chip
           v-if="announcements.length > 0"
+          class="flex-shrink-0"
           color="primary"
           variant="tonal"
           size="small"
@@ -52,9 +53,10 @@
     <div v-else class="announcements-carousel">
       <v-carousel
         v-model="currentSlide"
-        height="400"
+        :height="$vuetify.display.xs ? 360 : 400"
         hide-delimiter-background
-        show-arrows="hover"
+        hide-delimiters
+        show-arrows="desktop"
         cycle
         interval="6000"
         class="rounded-lg"
@@ -459,6 +461,14 @@ onMounted(async () => {
 
   .stats-section {
     margin: 0 8px;
+  }
+
+  .slide-content {
+    padding: 16px !important;
+  }
+
+  .content-wrapper {
+    padding: 14px;
   }
 }
 </style>

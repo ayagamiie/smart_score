@@ -15,6 +15,7 @@
     "format": "eslint . --fix",
     "pre-commit-check": "lint-staged",
     "eval:grading": "node tools/eval-grading.mjs",
+    "test:responsive": "npm run build-only && playwright test",
     "demo:seed": "node tools/demo-paper.mjs --seed",
     "demo:reset": "node tools/demo-paper.mjs --reset",
     "prepare": "husky"
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@tsconfig/node22": "^22.0.0",
     "@types/node": "^22.9.0",
     "@typescript-eslint/eslint-plugin": "^8.54.0",

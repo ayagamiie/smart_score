@@ -27,7 +27,6 @@ function openLink(url: string) {
 <template>
   <v-footer
     v-if="config?.showFooter && footerConfig"
-    app
     :class="footerTextClass"
     :color="footerConfig.color"
     elevation="4"

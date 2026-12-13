@@ -265,7 +265,6 @@
     --lp-pad: clamp(64px, 9vw, 112px);
     background: rgb(var(--v-theme-background));
     color: rgb(var(--v-theme-on-background));
-    overflow-x: clip;
   }
 
   .lp-wrap {

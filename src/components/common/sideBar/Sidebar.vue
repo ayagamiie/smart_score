@@ -91,19 +91,28 @@ onMounted(() => {
       :permanent="!smAndDown"
       :temporary="smAndDown"
       app
-      fixed
+      :order="-1"
       class="elevation-2 sidebar-full-height"
       width="280"
       color="background"
     >
-    <!-- Sidebar Header -->
-    <v-list-item class="pa-4">
-        <v-list-item-title class="text-h6 font-weight-bold primary--text">
-        Menu
-        </v-list-item-title>
-        <v-list-item-subtitle class="text-caption grey--text">
-          Management System
-        </v-list-item-subtitle>
+    <v-list-item class="pa-4" to="/account/home">
+      <template #prepend>
+        <v-img
+          alt=""
+          class="me-3"
+          contain
+          height="36"
+          src="/assets/logo.svg"
+          width="36"
+        />
+      </template>
+      <v-list-item-title class="text-h6 font-weight-bold">
+        CSU-SmartScore
+      </v-list-item-title>
+      <v-list-item-subtitle class="text-caption">
+        Handwritten quiz grading
+      </v-list-item-subtitle>
     </v-list-item>
 
     <v-divider class="mx-4"></v-divider>
@@ -179,12 +188,6 @@ onMounted(() => {
         </v-list-item>
       </v-list>
 
-      <!-- Version Info -->
-      <v-list-item class="pa-4">
-        <v-list-item-subtitle class="text-caption grey--text text-center">
-          Vuetify Template made by the strongest
-        </v-list-item-subtitle>
-      </v-list-item>
     </template>
   </v-navigation-drawer>
 </template>
@@ -197,10 +200,7 @@ onMounted(() => {
 }
 
 .sidebar-full-height {
-  height: 100vh !important;
-  top: 0 !important;
-  left: 0 !important;
-  position: fixed !important;
+  height: 100% !important;
 }
 
 .v-list-item--active {

@@ -4,10 +4,10 @@
   "subtitle": "Students photograph their answer sheet. Teachers review every score before it is released.",
   "backgroundImage": {
     "src": "/images/markup.png",
-    "alt": "AI-powered scoring system background with academic elements",
+    "alt": "",
     "overlay": {
-      "enabled": true,
-      "color": "rgba(63, 81, 181, 0.15)",
+      "enabled": false,
+      "color": "rgba(36, 70, 200, 0.08)",
       "opacity": 0.8
     }
   },
@@ -110,24 +110,25 @@
     "theme_note": "Colors live in src/styles/tokens.ts; the values above only keep older bootstrapping code working."
   },
   "authPage": {
-    "title": "Welcome to CSU-SmartScore",
-    "subtitle": "Access your intelligent quiz scoring system with secure authentication",
+    "title": "Sign in",
+    "subtitle": "Students can create an account. Teacher accounts are set up by an administrator.",
     "layout": {
       "quotePosition": "right"
     },
     "quote": {
-      "text": "The future of education lies in the intelligent automation of assessment.",
-      "author": "Educational Technology Pioneer",
-      "source": "AI in Education Research",
-      "motivationalText": "Transform your grading process with AI. Every student deserves instant, accurate feedback."
+      "text": "",
+      "author": "",
+      "source": "",
+      "motivationalText": ""
     },
+    "socialLoginOptions": [],
     "backgroundImage": {
-      "src": "/images/auth-background.jpg",
-      "alt": "Modern classroom with AI technology integration",
+      "src": "",
+      "alt": "",
       "overlay": {
-        "enabled": true,
-        "color": "rgba(63, 81, 181, 0.1)",
-        "opacity": 0.9
+        "enabled": false,
+        "color": "rgba(36, 70, 200, 0.08)",
+        "opacity": 0
       }
     }
   }

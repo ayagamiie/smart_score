@@ -175,8 +175,7 @@ onMounted(() => {
     <template #content>
       <v-container fluid class="pa-6">
         <div class="teacher-students-view">
-          <!-- Page Header -->
-    <div class="d-flex justify-space-between align-center mb-6">
+    <div class="teacher-students-header mb-6">
       <div>
         <h1 class="text-h4 font-weight-bold mb-2">My Students</h1>
         <p class="text-subtitle-1 text-medium-emphasis">
@@ -184,25 +183,24 @@ onMounted(() => {
         </p>
       </div>
 
-      <!-- Stats Cards -->
-      <div class="d-flex gap-4">
-        <v-card class="pa-4" min-width="120">
+      <div class="stats-grid">
+        <v-card class="pa-4">
           <div class="text-h6 font-weight-bold">{{ totalStudents }}</div>
           <div class="text-caption text-medium-emphasis">Total Students</div>
         </v-card>
-        <v-card class="pa-4" min-width="120">
+        <v-card class="pa-4">
           <div class="text-h6 font-weight-bold">{{ totalAnswerKeys }}</div>
           <div class="text-caption text-medium-emphasis">Active Quizzes</div>
         </v-card>
-        <v-card class="pa-4" min-width="120">
+        <v-card class="pa-4">
           <div class="text-h6 font-weight-bold">{{ averageScore.toFixed(1) }}%</div>
           <div class="text-caption text-medium-emphasis">Avg Score</div>
         </v-card>
-        <v-card class="pa-4" min-width="120">
+        <v-card class="pa-4">
           <div class="text-h6 font-weight-bold">{{ pendingReviewCount }}</div>
           <div class="text-caption text-medium-emphasis">Pending review</div>
         </v-card>
-        <v-card class="pa-4" min-width="120">
+        <v-card class="pa-4">
           <div class="text-h6 font-weight-bold">{{ aiAwardedCount }}</div>
           <div class="text-caption text-medium-emphasis">AI credit</div>
         </v-card>
@@ -238,7 +236,7 @@ onMounted(() => {
       <v-card class="mb-4">
         <v-card-text>
           <v-row>
-            <v-col cols="12" md="4">
+            <v-col cols="12" sm="6" lg="4">
               <v-text-field
                 v-model="searchQuery"
                 prepend-inner-icon="mdi-magnify"
@@ -248,7 +246,7 @@ onMounted(() => {
                 clearable
               ></v-text-field>
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" sm="6" lg="3">
               <v-select
                 v-model="selectedAnswerKey"
                 :items="answerKeyOptions"
@@ -260,7 +258,7 @@ onMounted(() => {
                 clearable
               ></v-select>
             </v-col>
-            <v-col cols="12" md="3">
+            <v-col cols="12" sm="6" lg="2">
               <v-select
                 v-model="scoreFilter"
                 :items="scoreFilterOptions"
@@ -270,7 +268,7 @@ onMounted(() => {
                 clearable
               ></v-select>
             </v-col>
-            <v-col cols="12" md="3">
+            <v-col cols="12" sm="6" lg="2">
               <v-select
                 v-model="reviewStatusFilter"
                 :items="reviewStatusOptions"
@@ -280,7 +278,7 @@ onMounted(() => {
                 clearable
               ></v-select>
             </v-col>
-            <v-col cols="12" md="2" class="d-flex align-center">
+            <v-col cols="12" sm="6" lg="2" class="d-flex align-center">
               <v-checkbox
                 v-model="aiCreditOnly"
                 label="AI awarded credit"
@@ -289,7 +287,7 @@ onMounted(() => {
               ></v-checkbox>
             </v-col>
             <!-- View Toggle (hidden on mobile) -->
-            <v-col v-if="!mobile" cols="12" md="1" class="d-flex align-center justify-end">
+            <v-col v-if="!mobile" cols="12" sm="6" lg="1" class="d-flex align-center justify-end">
               <v-btn-toggle
                 v-model="viewMode"
                 mandatory
@@ -429,8 +427,8 @@ onMounted(() => {
             :key="student.id"
             cols="12"
             sm="6"
-            md="4"
-            lg="3"
+            lg="4"
+            xl="3"
           >
             <v-card class="student-card" elevation="2" hover>
               <!-- Student Header -->
@@ -576,12 +574,19 @@ onMounted(() => {
 
 
 <style scoped>
-.teacher-students-view {
-  padding: 24px;
+.teacher-students-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
 }
 
-.gap-4 {
-  gap: 16px;
+.stats-grid {
+  display: grid;
+  flex: 1 1 420px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
 }
 
 .student-card {
@@ -602,12 +607,13 @@ onMounted(() => {
   padding-bottom: 16px;
 }
 
-/* Responsive adjustments */
-@media (max-width: 600px) {
-  .teacher-students-view {
-    padding: 16px;
+@media (min-width: 1280px) {
+  .stats-grid {
+    grid-template-columns: repeat(5, minmax(120px, 1fr));
   }
+}
 
+@media (max-width: 600px) {
   .student-card .v-card-actions .v-btn {
     font-size: 0.75rem;
   }

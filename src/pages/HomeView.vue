@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { useDisplay } from "vuetify";
 import { useAuthUserStore } from "@/stores/authUser";
 import { useToast } from "vue-toastification";
 import { storeToRefs } from "pinia";
@@ -12,6 +13,7 @@ import TabFolder from "@/pages/teachertab/dialogs/home/TabFolder.vue";
 
 const authStore = useAuthUserStore();
 const toast = useToast();
+const { xs } = useDisplay();
 
 // Reactive references from the auth store
 const { userName, loading } = storeToRefs(authStore);
@@ -94,7 +96,7 @@ const toggleTabFolder = () => {
 
   <!-- Tab Folder Navigation (positioned outside layout for fixed positioning) -->
   <TabFolder
-    v-if="showTabFolder"
+    v-if="showTabFolder && !xs"
     @toggle-visibility="toggleTabFolder"
   />
 </template>

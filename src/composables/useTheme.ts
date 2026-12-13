@@ -8,7 +8,7 @@
 import { readonly, ref } from 'vue'
 import { vuetify } from '@/plugins/vuetify'
 import { createDynamicThemes } from '@/themes'
-import { installDesignTokens, persistTheme, type AppThemeName } from '@/styles/tokens'
+import { installDesignTokens, isAppThemeName, persistTheme, type AppThemeName } from '@/styles/tokens'
 
 // Global state for theme loading
 const isThemeLoaded = ref(false)
@@ -77,7 +77,8 @@ export function useTheme () {
    * Get current theme name
    */
   const getCurrentTheme = (): AppThemeName => {
-    return vuetify.theme?.global.name.value === 'light' ? 'light' : 'dark'
+    const current = vuetify.theme?.global.name.value ?? 'light'
+    return isAppThemeName(current) ? current : 'light'
   }
 
   return {

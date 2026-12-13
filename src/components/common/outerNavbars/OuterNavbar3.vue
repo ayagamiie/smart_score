@@ -196,7 +196,7 @@
 <style scoped>
   .nav__drawer {
     top: 0 !important;
-    height: 100dvh !important;
+    height: 100% !important;
     max-width: 100% !important;
     overflow-x: hidden;
     z-index: 1100 !important;
