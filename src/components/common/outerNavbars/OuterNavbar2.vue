@@ -262,6 +262,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <v-navigation-drawer
+      v-if="drawer && mobile"
       v-model="drawer"
       location="end"
       temporary

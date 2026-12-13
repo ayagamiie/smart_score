@@ -125,7 +125,7 @@
 <template>
   <!-- Mobile Navigation Drawer -->
   <v-navigation-drawer
-    v-if="mobile && config?.showNavbar && navbarConfig"
+    v-if="mobile && mobileDrawer && config?.showNavbar && navbarConfig"
     v-model="mobileDrawer"
     temporary
     touchless

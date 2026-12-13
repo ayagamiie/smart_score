@@ -586,6 +586,9 @@ async function verifyMobileNav(page: Page, label: string, width: number) {
   const openButton = page.locator('button[aria-label="Open menu"]').first()
   if (!(await openButton.isVisible().catch(() => false))) return
 
+  const drawerSelector = '.nav__drawer, .inner-mobile-drawer'
+  await expect.soft(await page.locator(drawerSelector).count(), `${label}: closed mobile menu remains in the DOM`).toBe(0)
+
   await openButton.click()
   await page.waitForTimeout(500)
 
@@ -610,6 +613,7 @@ async function verifyMobileNav(page: Page, label: string, width: number) {
 
   const restoredOverflow = await page.evaluate(() => document.body.style.overflow)
   await expect.soft(restoredOverflow, `${label}: background scroll was not restored`).toBe('')
+  await expect.soft(await page.locator(drawerSelector).count(), `${label}: closed mobile menu remains in the DOM`).toBe(0)
 }
 
 async function visitPage(page: Page, spec: PageSpec, width: number, auth: boolean, testInfo: TestInfo) {

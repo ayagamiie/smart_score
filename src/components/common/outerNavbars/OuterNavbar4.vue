@@ -256,6 +256,7 @@
 
     <!-- Mobile Navigation Drawer -->
     <v-navigation-drawer
+      v-if="mobileDrawer && mobile"
       v-model="mobileDrawer"
       location="end"
       temporary

@@ -89,7 +89,7 @@
     </v-app-bar>
 
     <v-navigation-drawer
-      v-if="!mdAndUp"
+      v-if="!mdAndUp && drawer"
       v-model="drawer"
       class="inner-mobile-drawer"
       location="end"
